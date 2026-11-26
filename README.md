@@ -1,4 +1,4 @@
-# 💬 Texting App (GUI, One-to-One)
+# 💬 Chat App (GUI, One-to-One)
 
 ![Java](https://img.shields.io/badge/Java-19-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![JavaFX](https://img.shields.io/badge/JavaFX-19-007396?style=flat-square)
@@ -7,7 +7,7 @@
 
 A real-time **one-to-one chat app** with a desktop GUI, built with **JavaFX and Java sockets**. One window acts as the server, the other as the client, and they can message each other instantly in a chat-bubble style interface. 💭
 
-This is the GUI version of my [terminal one-to-one chat](https://github.com/abdullahaljubayer-101/texting-app-terminal-one-to-one). Same networking idea, but with a proper interface on top.
+This is the GUI version of my [terminal one-to-one chat](https://github.com/abdullahaljubayer-101/chat-app-terminal-one-to-one). Same networking idea, but with a proper interface on top.
 
 ---
 
@@ -63,8 +63,8 @@ src/main/resources/.../
 
 ## 🔗 Related projects
 
-- 🖥️ [Texting App: Terminal, One-to-One](https://github.com/abdullahaljubayer-101/texting-app-terminal-one-to-one)
-- 👥 [Texting App: Terminal, One-to-Many (group chat)](https://github.com/abdullahaljubayer-101/texting-app-terminal-one-to-many)
+- 🖥️ [Chat App: Terminal, One-to-One](https://github.com/abdullahaljubayer-101/chat-app-terminal-one-to-one)
+- 👥 [Chat App: Terminal Group Chat](https://github.com/abdullahaljubayer-101/chat-app-terminal-group-chat)
 
 ---
 
