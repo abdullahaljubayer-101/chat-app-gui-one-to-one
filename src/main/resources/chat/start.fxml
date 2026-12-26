@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="start" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="chat.StartController">
+    <Label styleClass="title" text="Chat" />
+    <Label styleClass="hint" text="One person starts the chat and the other one joins it." wrapText="true" />
+
+    <VBox styleClass="card">
+        <Label styleClass="card-title" text="Start a chat" />
+        <Button maxWidth="Infinity" onAction="#start" styleClass="primary" text="Start and wait" />
+    </VBox>
+
+    <VBox styleClass="card">
+        <Label styleClass="card-title" text="Join a chat" />
+        <Label styleClass="hint" text="Leave the address empty if both windows are on this computer." wrapText="true" />
+        <TextField fx:id="address" onAction="#join" promptText="Address, like 192.168.0.5" />
+        <Button maxWidth="Infinity" onAction="#join" text="Join" />
+    </VBox>
+
+    <Label fx:id="problem" styleClass="problem" wrapText="true" />
+</VBox>

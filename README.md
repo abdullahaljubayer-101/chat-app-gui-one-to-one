@@ -1,70 +1,84 @@
-# 💬 Chat App (GUI, One-to-One)
+# 💬 Chat App
 
-![Java](https://img.shields.io/badge/Java-19-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-19-007396?style=flat-square)
-![Sockets](https://img.shields.io/badge/Networking-TCP%20Sockets-blueviolet?style=flat-square)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+<p>
+  <img alt="Java 21+" src="https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
+  <img alt="JavaFX" src="https://img.shields.io/badge/desktop_app-JavaFX-2456D6?style=for-the-badge">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge">
+</p>
 
-A real-time **one-to-one chat app** with a desktop GUI, built with **JavaFX and Java sockets**. One window acts as the server, the other as the client, and they can message each other instantly in a chat-bubble style interface. 💭
+A small desktop app where two people write to each other. One person starts the chat, the other one joins.
 
-This is the GUI version of my [terminal one-to-one chat](https://github.com/abdullahaljubayer-101/chat-app-terminal-one-to-one). Same networking idea, but with a proper interface on top.
+### 🔗 [Try the live demo](https://chat-app-gui-one-to-one.vercel.app)
 
----
+It runs in your browser, nothing to install. You play both people, and only you can see your chat. It works best on a computer, and the first start can take up to a minute. The free demo starts fresh after 5 to 10 minutes.
 
-## ✨ Features
+## 📸 Screenshots
 
-- ⚡ **Real-time messaging** between two windows over TCP
-- 🪟 Separate **Server** and **Client** windows
-- 🫧 Chat-bubble style message list that scrolls as new messages arrive
-- 🧵 A background thread listens for incoming messages, so the UI never freezes
+![Two chat windows next to each other with messages](screenshots/chat.png)
 
-## 🧠 How it works
+When somebody leaves, the other person sees it, and somebody can join again:
 
-```text
-┌──────────────┐     TCP socket (localhost:1234)     ┌──────────────┐
-│  MainServer   │ ◄─────────────────────────────────► │  MainClient   │
-│  (JavaFX UI)  │                                      │  (JavaFX UI)  │
-└──────────────┘                                      └──────────────┘
-```
+![One window waits for the other person, the other window shows the first screen](screenshots/start.png)
 
-- `Server.java` opens a `ServerSocket` on port **1234** and waits for the client.
-- `Client.java` connects to `localhost:1234`.
-- Each side reads messages on a separate thread and pushes them to the UI with `Platform.runLater`.
+## ✨ What it does
 
-## 🚀 Run it
+- 💬 Messages arrive right away, yours in blue and the other person's in white
+- 👋 Shows when the other person leaves, then waits for the next one
+- 💻 Works on one computer, or on two in the same network
+- 🧯 Tells you in plain words when something is wrong, like a wrong address
 
-**Requirements:** JDK 19+, Maven, and an IDE like IntelliJ IDEA.
+## 🚀 Run it on your computer
 
-1. Open the project in **IntelliJ IDEA** (it will pick up `pom.xml`).
-2. Run **`MainServer`** first.
-3. Run **`MainClient`**.
-4. Start chatting! 🎉
-
-You can also start the client from the terminal:
+You need [Java 21 or newer](https://adoptium.net). Everything else is downloaded the first time.
 
 ```bash
-mvn clean javafx:run
+git clone https://github.com/abdullahaljubayer-101/chat-app-gui-one-to-one.git
+cd chat-app-gui-one-to-one
+./mvnw javafx:run
 ```
 
-## 📁 Project structure
+On Windows, use `mvnw.cmd javafx:run` for the last line.
+
+Press **Start and wait**. Then open a second terminal in the same folder, run the last line again and press **Join**.
+
+### On two computers
+
+Both computers must be in the same network. The waiting window shows its address. Type that address on the other computer and press **Join**. A firewall may ask you to allow Java.
+
+> [!NOTE]
+> Messages are not encrypted, so only use it on a network you trust.
+
+## 📂 What's inside
 
 ```text
-src/main/java/com/example/textingappguionetoone/
-├── MainServer.java             # Launches the server window
-├── MainServerController.java   # Server UI logic
-├── Server.java                 # Server socket + message I/O
-├── MainClient.java             # Launches the client window
-├── MainClientController.java   # Client UI logic
-└── Client.java                 # Client socket + message I/O
-src/main/resources/.../
-├── server.fxml
-└── client.fxml
+chat-app-gui-one-to-one/
+├── src/main/
+│   ├── java/chat/
+│   │   ├── Main.java              # starts the app and changes the screen
+│   │   ├── StartController.java   # the first screen
+│   │   ├── ChatController.java    # the chat screen
+│   │   └── Connection.java        # sends and receives the messages
+│   └── resources/chat/            # how the screens look
+├── web/                           # puts the same app on a web page
+└── screenshots/
 ```
 
-## 🔗 Related projects
+## 🧠 What I practiced
 
-- 🖥️ [Chat App: Terminal, One-to-One](https://github.com/abdullahaljubayer-101/chat-app-terminal-one-to-one)
-- 👥 [Chat App: Terminal Group Chat](https://github.com/abdullahaljubayer-101/chat-app-terminal-group-chat)
+- Sending messages between two windows with sockets
+- Doing slow work in the background, so the window never freezes
+- Keeping the connection apart from the screens
+
+The live demo runs the real app on a small server and shows it in the browser with [noVNC](https://novnc.com).
+
+## 🔗 My other chat apps
+
+- [Terminal Chat for Two](https://github.com/abdullahaljubayer-101/chat-app-terminal-one-to-one): the first version, for two people in the terminal
+- [Terminal Group Chat](https://github.com/abdullahaljubayer-101/chat-app-terminal-group-chat): for many people in the terminal
+
+## 📄 License
+
+[MIT](LICENSE). You are free to use, change and share this code.
 
 ---
 

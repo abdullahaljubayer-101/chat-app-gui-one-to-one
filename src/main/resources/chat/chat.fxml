@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="chat" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="chat.ChatController">
+    <HBox styleClass="top">
+        <Label fx:id="status" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="status" wrapText="true" />
+        <Button minWidth="-Infinity" onAction="#leave" text="Leave" />
+    </HBox>
+    <ScrollPane fx:id="scrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" hbarPolicy="NEVER">
+        <VBox fx:id="messages" styleClass="messages" />
+    </ScrollPane>
+    <HBox styleClass="bottom">
+        <TextField fx:id="field" HBox.hgrow="ALWAYS" disable="true" onAction="#send" promptText="Write a message" />
+        <Button fx:id="sendButton" disable="true" minWidth="-Infinity" onAction="#send" styleClass="primary" text="Send" />
+    </HBox>
+</VBox>
